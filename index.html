@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamSpace - Your Little Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✦</span> DreamSpace
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <button class="nav-item active" data-view="home">
+                🏠 Overview
+            </button>
+
+            <button class="nav-item" data-view="diary">
+                📖 My Diary
+            </button>
+
+            <button class="nav-item" data-view="dream">
+                🌙 Dream Journal
+            </button>
+
+            <button class="nav-item" data-view="universe">
+                ✨ My Universe
+            </button>
+
+            <button class="nav-item" data-view="stats">
+                📊 Statistics
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>✦</span>
+            Your little universe
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Overview</h2>
+                <p id="current-date"></p>
+            </div>
+
+            <div class="profile">
+                <span>🌙</span>
+                <span>My Space</span>
+            </div>
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="welcome-card">
+                <div>
+                    <p>WELCOME TO YOUR LITTLE UNIVERSE</p>
+                    <h1>Good evening, Dreamer ✨</h1>
+                    <p>Every memory is a star in your universe.</p>
+                </div>
+                <div class="moon">🌙</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>📖</span>
+                    <p>Total Memories</p>
+                    <h2 id="total-memories">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>🌙</span>
+                    <p>Dreams Recorded</p>
+                    <h2 id="total-dreams">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>⭐</span>
+                    <p>Stars Collected</p>
+                    <h2 id="total-stars">0</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h2>Today's Feeling</h2>
+                <p>How are you feeling today?</p>
+
+                <div class="mood-options">
+                    <button class="mood" data-mood="Happy">😊</button>
+                    <button class="mood" data-mood="Sad">😢</button>
+                    <button class="mood" data-mood="Tired">😴</button>
+                    <button class="mood" data-mood="Angry">😡</button>
+                    <button class="mood" data-mood="Loved">🥰</button>
+                </div>
+
+                <p id="selected-mood">No mood selected</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Create a Memory ✨</h2>
+
+                <form id="diary-form">
+
+                    <input
+                        type="text"
+                        id="diary-title"
+                        placeholder="Give your memory a title..."
+                        required
+                    >
+
+                    <textarea
+                        id="diary-content"
+                        placeholder="Write something about your day..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        ✨ Save Memory
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        
+<!-- DIARY PAGE -->
+<section class="page" id="diary">
+
+    <!-- HEADER -->
+    <div class="diary-header">
+        <div>
+            <h1>📖 My Diary</h1>
+            <p>Your memories are written in the stars.</p>
+        </div>
+    </div>
+
+    <!-- CREATE MEMORY -->
+    <div class="content-card">
+
+        <h2>✨ Create a New Memory</h2>
+
+        <form id="diary-form">
+
+            <label>Memory Title</label>
+            <input
+                type="text"
+                id="diary-title"
+                placeholder="Give your memory a title..."
+                required
+            >
+
+            <label>Your Feeling</label>
+            <select id="diary-mood" required>
+                <option value="">Select your mood</option>
+                <option value="Happy">😊 Happy</option>
+                <option value="Sad">😢 Sad</option>
+                <option value="Tired">😴 Tired</option>
+                <option value="Angry">😡 Angry</option>
+                <option value="Loved">🥰 Loved</option>
+            </select>
+
+            <label>Memory Date</label>
+            <input
+                type="date"
+                id="diary-date"
+                required
+            >
+
+            <label>Your Story</label>
+            <textarea
+                id="diary-content"
+                placeholder="Write something about your day..."
+                required
+            ></textarea>
+
+            <label>Upload Photo (Optional)</label>
+            <input
+                type="file"
+                id="diary-image"
+                accept="image/*"
+            >
+
+            <div id="image-preview"></div>
+
+            <button type="submit" class="primary-btn">
+                ✨ Save My Memory
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+    <div class="content-card">
+
+        <h2>🔎 Find Your Memories</h2>
+
+        <input
+            type="search"
+            id="diary-search"
+            placeholder="Search memories..."
+        >
+
+        <select id="mood-filter">
+            <option value="All">All Moods</option>
+            <option value="Happy">😊 Happy</option>
+            <option value="Sad">😢 Sad</option>
+            <option value="Tired">😴 Tired</option>
+            <option value="Angry">😡 Angry</option>
+            <option value="Loved">🥰 Loved</option>
+        </select>
+
+    </div>
+
+
+    <!-- CALENDAR -->
+    <div class="content-card">
+
+        <div class="calendar-header">
+
+            <button id="prev-month">◀</button>
+
+            <h2 id="calendar-month"></h2>
+
+            <button id="next-month">▶</button>
+
+        </div>
+
+        <div class="calendar-grid" id="calendar">
+
+        </div>
+
+        <p class="calendar-hint">
+            ✨ Dates with memories are highlighted.
+        </p>
+
+    </div>
+
+
+    <!-- MEMORY LIST -->
+    <div class="content-card">
+
+        <h2>🌟 Your Memories</h2>
+
+        <p id="memory-count">0 memories</p>
+
+        <div id="diary-list"></div>
+
+    </div>
+
+</section>
+
+        
+<!-- DREAM PAGE -->
+<section class="page" id="dream">
+
+    <!-- CREATE DREAM -->
+    <div class="content-card">
+
+        <h2>🌙 Dream Journal</h2>
+        <p>Write down the dreams you remember.</p>
+
+        <form id="dream-form">
+
+            <label>Dream Title</label>
+            <input
+                type="text"
+                id="dream-title"
+                placeholder="Dream title..."
+                required
+            >
+
+            <label>Dream Date</label>
+            <input
+                type="date"
+                id="dream-date"
+                required
+            >
+
+            <label>Dream Type</label>
+            <select id="dream-type" required>
+                <option value="">Choose dream type</option>
+                <option value="Good">🌈 Good Dream</option>
+                <option value="Strange">🌀 Strange Dream</option>
+                <option value="Nightmare">🌑 Nightmare</option>
+                <option value="Normal">💭 Normal Dream</option>
+            </select>
+
+            <label>Describe Your Dream</label>
+            <textarea
+                id="dream-content"
+                placeholder="Describe your dream..."
+                required
+            ></textarea>
+
+            <label>Dream Image (Optional)</label>
+            <input
+                type="file"
+                id="dream-image"
+                accept="image/*"
+            >
+
+            <div id="dream-image-preview"></div>
+
+            <button type="submit" class="primary-btn">
+                🌙 Save Dream
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- SEARCH DREAMS -->
+    <div class="content-card">
+
+        <h2>🔎 Find Your Dreams</h2>
+
+        <input
+            type="search"
+            id="dream-search"
+            placeholder="Search dreams..."
+        >
+
+        <select id="dream-type-filter">
+            <option value="All">All Dream Types</option>
+            <option value="Good">🌈 Good Dream</option>
+            <option value="Strange">🌀 Strange Dream</option>
+            <option value="Nightmare">🌑 Nightmare</option>
+            <option value="Normal">💭 Normal Dream</option>
+        </select>
+
+    </div>
+
+    <!-- DREAM LIST -->
+    <div class="content-card">
+
+        <h2>✨ My Dreams</h2>
+
+        <p id="dream-count">0 dreams</p>
+
+        <div id="dream-list"></div>
+
+    </div>
+
+</section>
+
+
+        <!-- UNIVERSE PAGE -->
+        <section class="page" id="universe">
+
+            <div class="content-card universe-card">
+                <h2>✨ My Universe</h2>
+                <p>Every star represents one of your memories.</p>
+
+                <div id="star-field"></div>
+
+                <p id="universe-message">
+                    Start writing to create your universe.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS PAGE -->
+        <section class="page" id="stats">
+
+            <div class="content-card">
+                <h2>📊 Mood Statistics</h2>
+                <p>Your emotional universe.</p>
+
+                <div id="mood-statistics"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MEMORY DETAIL POPUP -->
+<div id="memory-popup" class="popup-overlay">
+    <div class="popup-content">
+
+        <button id="popup-close" class="popup-close">
+            &times;
+        </button>
+
+        <div id="popup-icon" class="popup-icon">✨</div>
+
+        <p id="popup-type" class="popup-type">
+            My Diary
+        </p>
+
+        <h2 id="popup-title">Memory Title</h2>
+
+        <p id="popup-date" class="popup-date">
+            Date
+        </p>
+
+        <div class="popup-divider"></div>
+
+        <p id="popup-description" class="popup-description">
+            Memory content...
+        </p>
+
+        <img id="popup-image" class="popup-image"
+             alt="Memory image" hidden>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
